@@ -266,14 +266,26 @@ private fun ChildPager(children: List<LinkedChild>, selectedIndex: Int, onSelect
 
 @Composable
 private fun ChildCard(child: LinkedChild) {
-    val att = child.attendance.attendanceSummary()
+    val attendance = child.attendance.attendanceSummary()
     val grades = child.grades.gradesSummary()
+    val fees = child.fees
+    val paid = when {
+        !child.canViewFees -> "—"
+        fees == null || fees.netDue <= 0.0 -> "—"
+        else -> Fmt.percent((fees.totalPaid / fees.netDue).coerceIn(0.0, 1.0) * 100.0)
+    }
+
     Panel(padding = Space.lg) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Monogram(child.fullName, 52.dp)
+            Monogram(child.fullName, 48.dp)
             Spacer(Modifier.width(Space.md))
             Column(Modifier.weight(1f)) {
-                Text(child.fullName, style = MaterialTheme.typography.titleMedium, color = Ink900, maxLines = 2)
+                Text(
+                    child.fullName,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Ink900,
+                    maxLines = 2
+                )
                 Text(
                     "${child.gradeName} · ${child.sectionName}",
                     style = MaterialTheme.typography.bodySmall,
@@ -289,44 +301,45 @@ private fun ChildCard(child: LinkedChild) {
         Spacer(Modifier.height(Space.md))
         RowDivider()
         Spacer(Modifier.height(Space.md))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            MiniRing(
-                value = att.ratePercent?.toFloat()?.div(100f),
-                center = att.ratePercent?.let { "$it%" } ?: "—",
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.sm)) {
+            MiniMetric(
+                value = attendance.ratePercent?.let { "${it}%" } ?: "—",
                 label = "الحضور",
-                color = Teal
+                color = Teal,
+                modifier = Modifier.weight(1f)
             )
-            MiniRing(
-                value = grades.averagePercent?.toFloat()?.div(100f),
-                center = grades.averagePercent?.let { Fmt.percent(it) } ?: "—",
+            MiniMetric(
+                value = grades.averagePercent?.let { Fmt.percent(it) } ?: "—",
                 label = "المعدل",
-                color = Crimson600
+                color = Crimson700,
+                modifier = Modifier.weight(1f)
             )
-            val fees = child.fees
-            val feeValue = if (!child.canViewFees || fees == null || fees.netDue <= 0.0) null else (fees.totalPaid / fees.netDue).toFloat()
-            MiniRing(
-                value = feeValue,
-                center = feeValue?.let { Fmt.percent(it.coerceIn(0f, 1f) * 100.0) } ?: "—",
-                label = "المسدّد",
-                color = Gold
+            MiniMetric(
+                value = paid,
+                label = "الرسوم المسدّدة",
+                color = Gold,
+                modifier = Modifier.weight(1f)
             )
         }
     }
 }
 
 @Composable
-private fun MiniRing(value: Float?, center: String, label: String, color: Color) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        ProgressRing(
-            progress = value ?: 0f,
-            ringSize = 64.dp,
-            stroke = 7.dp,
-            color = color
-        ) {
-            Text(center, style = MaterialTheme.typography.labelLarge.tabular(), color = Ink900)
-        }
-        Spacer(Modifier.height(4.dp))
-        Text(label, style = MaterialTheme.typography.labelMedium, color = Ink500)
+private fun MiniMetric(
+    value: String,
+    label: String,
+    color: Color,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value, style = MaterialTheme.typography.titleMedium.tabular(), color = color)
+        Spacer(Modifier.height(2.dp))
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = Ink500,
+            maxLines = 1
+        )
     }
 }
 

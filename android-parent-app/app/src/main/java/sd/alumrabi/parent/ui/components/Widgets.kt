@@ -81,13 +81,13 @@ import sd.alumrabi.parent.util.Fmt
 fun Reveal(index: Int = 0, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     var visible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        delay(minOf(index, 8) * 60L)
+        delay(minOf(index, 8) * 48L)
         visible = true
     }
     AnimatedVisibility(
         visible = visible,
         modifier = modifier,
-        enter = fadeIn(tween(380)) + slideInVertically(tween(380, easing = FastOutSlowInEasing)) { it / 10 }
+        enter = fadeIn(tween(300)) + slideInVertically(tween(300, easing = FastOutSlowInEasing)) { it / 14 }
     ) { content() }
 }
 
@@ -109,7 +109,7 @@ fun Modifier.pressable(enabled: Boolean = true, onClick: () -> Unit): Modifier =
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.97f else 1f,
+        targetValue = if (pressed) 0.985f else 1f,
         animationSpec = spring(stiffness = Spring.StiffnessMedium),
         label = "press"
     )
@@ -229,10 +229,10 @@ fun Panel(
     padding: Dp = Space.lg,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(14.dp)
     val base = modifier
         .fillMaxWidth()
-        .shadow(2.dp, shape, ambientColor = Ink900.copy(alpha = 0.08f), spotColor = Ink900.copy(alpha = 0.08f))
+        .shadow(1.dp, shape, ambientColor = Ink900.copy(alpha = 0.05f), spotColor = Ink900.copy(alpha = 0.05f))
         .clip(shape)
         .background(color)
         .border(1.dp, Line, shape)

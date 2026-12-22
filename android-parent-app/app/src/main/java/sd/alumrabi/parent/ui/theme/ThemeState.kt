@@ -16,7 +16,7 @@ object ThemeState {
     private const val PREFS = "alumrabi_ui"
     private const val KEY = "theme_mode"
 
-    var mode by mutableStateOf(ThemeMode.System)
+    var mode by mutableStateOf(ThemeMode.Light)
         private set
 
     /** تُحدَّث من AlUmrabiParentTheme؛ الألوان في Color.kt تقرأها فتُعاد رسم الشاشات تلقائياً. */
@@ -26,7 +26,7 @@ object ThemeState {
         val saved = runCatching {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
         }.getOrNull()
-        mode = ThemeMode.values().firstOrNull { it.key == saved } ?: ThemeMode.System
+        mode = ThemeMode.values().firstOrNull { it.key == saved } ?: ThemeMode.Light
     }
 
     fun set(context: Context, value: ThemeMode) {

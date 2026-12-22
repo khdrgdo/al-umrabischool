@@ -25,8 +25,8 @@ import sd.alumrabi.parent.ui.theme.Crimson800
 
 /** ارتفاع محتوى الترويسة تحت شريط الحالة في كل شاشة. */
 object HeaderMetrics {
-    val Login: Dp = 260.dp
-    val Home: Dp = 210.dp
+    val Login: Dp = 236.dp
+    val Home: Dp = 198.dp
 }
 
 /**
@@ -40,7 +40,7 @@ fun BrandHeaderLayer(route: String?, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val splash = route == null || route == Routes.Splash
         val target: Dp = when {
-            splash -> maxHeight
+            splash -> 0.dp
             route == Routes.Login -> statusTop + HeaderMetrics.Login
             route == Routes.Home -> statusTop + HeaderMetrics.Home
             else -> 0.dp
