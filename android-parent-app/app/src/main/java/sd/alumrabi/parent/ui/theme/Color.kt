@@ -1,45 +1,32 @@
 package sd.alumrabi.parent.ui.theme
-
 import androidx.compose.ui.graphics.Color
-
-// Forest & Paper: an academic identity built on evergreen, warm paper and restrained brass.
-// Keep the historical Crimson* names as compatibility aliases for existing UI components.
-
 private fun themed(light: Long, dark: Long): Color = Color(if (ThemeState.dark) dark else light)
-
-// Brand scale — deep evergreen replaces the old saturated crimson.
-val Crimson900 = Color(0xFF153B34)
-val Crimson800 = Color(0xFF1D4D43)
-val Crimson600 = Color(0xFF2F6B5B)
-val Crimson500 = Color(0xFF4B8876)
-val CrimsonHeaderMid = Color(0xFF24594D)
-val Crimson700: Color get() = themed(0xFF2C6254, 0xFF91C8B5)
-val Crimson100: Color get() = themed(0xFFE2EEE8, 0xFF263D35)
-val Crimson50: Color get() = themed(0xFFF1F7F3, 0xFF1C2B25)
-
-// Warm neutral foundation.
-val Ink900: Color get() = themed(0xFF202923, 0xFFF0F4F0)
-val Ink700: Color get() = themed(0xFF4D5A51, 0xFFCDD6CF)
-val Ink500: Color get() = themed(0xFF748078, 0xFFA5B0A8)
-val Line: Color get() = themed(0xFFE2E8E1, 0xFF334139)
-val LineStrong: Color get() = themed(0xFFC7D2C8, 0xFF4B5B50)
-val Canvas: Color get() = themed(0xFFF5F5EF, 0xFF121A16)
-val Paper: Color get() = themed(0xFFFFFEFC, 0xFF1C2721)
-val Wash: Color get() = themed(0xFFEDF1EA, 0xFF27332C)
+val Crimson900 = Color(0xFF4E0A16)
+val Crimson800 = Color(0xFF6B0F1F)
+val Crimson600 = Color(0xFFA11A2E)
+val Crimson500 = Color(0xFFB8283D)
+val CrimsonHeaderMid = Color(0xFF7A1022)
+val Crimson700: Color get() = themed(0xFF7A1022, 0xFFE8899A)
+val Crimson100: Color get() = themed(0xFFF6E3E6, 0xFF3D1C22)
+val Crimson50: Color get() = themed(0xFFFBF1F2, 0xFF2A171B)
+val Ink900: Color get() = themed(0xFF211C1C, 0xFFF3EDEB)
+val Ink700: Color get() = themed(0xFF4A4443, 0xFFD3CBC8)
+val Ink500: Color get() = themed(0xFF6B6462, 0xFFA69D9A)
+val Line: Color get() = themed(0xFFE7E1DC, 0xFF3A3231)
+val LineStrong: Color get() = themed(0xFFCFC7C1, 0xFF574E4C)
+val Canvas: Color get() = themed(0xFFF6F3F0, 0xFF131010)
+val Paper: Color get() = themed(0xFFFFFFFF, 0xFF1D1919)
+val Wash: Color get() = themed(0xFFEFEAE6, 0xFF2A2424)
 val OnBrand = Color(0xFFFFFFFF)
-
-// Status colors remain semantically distinct from the brand.
-val Positive: Color get() = themed(0xFF26734D, 0xFF79C99F)
-val PositiveBg: Color get() = themed(0xFFE6F2E9, 0xFF1B3829)
-val Caution: Color get() = themed(0xFF8C631E, 0xFFE0B45C)
-val CautionBg: Color get() = themed(0xFFF8F0DF, 0xFF3A2F1C)
-val Negative: Color get() = themed(0xFFB42332, 0xFFF18A93)
-val NegativeBg: Color get() = themed(0xFFFBEAEC, 0xFF48242A)
-
-// Data visualization colors: calm and distinguishable, never used as decorative confetti.
-val Teal: Color get() = themed(0xFF397C75, 0xFF80C8BF)
-val TealBg: Color get() = themed(0xFFE4F1EE, 0xFF193632)
-val Indigo: Color get() = themed(0xFF526A8C, 0xFF9CB5DC)
-val IndigoBg: Color get() = themed(0xFFE9EDF4, 0xFF222D40)
-val Gold: Color get() = themed(0xFF96703A, 0xFFD7B46E)
-val GoldBg: Color get() = themed(0xFFF6F0E4, 0xFF352B1C)
+val Positive: Color get() = themed(0xFF1B6B45, 0xFF6FCB9A)
+val PositiveBg: Color get() = themed(0xFFE5F1EA, 0xFF143021)
+val Caution: Color get() = themed(0xFF8A5700, 0xFFE5B454)
+val CautionBg: Color get() = themed(0xFFF9EFD8, 0xFF33270E)
+val Negative: Color get() = Crimson700
+val NegativeBg: Color get() = Crimson100
+val Teal: Color get() = themed(0xFF1F7A7A, 0xFF5FC4C4)
+val TealBg: Color get() = themed(0xFFE2F1F1, 0xFF123232)
+val Indigo: Color get() = themed(0xFF3F4C9A, 0xFF9FA9E8)
+val IndigoBg: Color get() = themed(0xFFE8EAF6, 0xFF1F2340)
+val Gold: Color get() = themed(0xFF9A6B00, 0xFFE3B24A)
+val GoldBg: Color get() = themed(0xFFFBF1D4, 0xFF33270E)
