@@ -229,13 +229,13 @@ fun Panel(
     padding: Dp = Space.lg,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(22.dp)
     val base = modifier
         .fillMaxWidth()
-        .shadow(1.dp, shape, ambientColor = Ink900.copy(alpha = 0.05f), spotColor = Ink900.copy(alpha = 0.05f))
+        .shadow(5.dp, shape, ambientColor = Ink900.copy(alpha = 0.07f), spotColor = Ink900.copy(alpha = 0.04f))
         .clip(shape)
         .background(color)
-        .border(1.dp, Line, shape)
+        .border(0.7.dp, Line.copy(alpha = 0.8f), shape)
     Column(
         modifier = (if (onClick != null) base.pressable(onClick = onClick) else base).padding(padding),
         content = content
