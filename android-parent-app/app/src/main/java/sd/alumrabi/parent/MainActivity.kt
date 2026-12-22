@@ -32,6 +32,8 @@ import androidx.activity.compose.setContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.activity.compose.BackHandler
@@ -330,19 +332,19 @@ fun ParentAppNavHost() {
                 enterTransition = {
                     val to = targetState.destination.route
                     when {
-                        to == Routes.Login -> fadeIn(tween(350, delayMillis = 250))
-                        to == Routes.Home -> fadeIn(tween(300, delayMillis = 150))
-                        to != null && to in TabRoutes -> fadeIn(tween(220))
-                        else -> slideInHorizontally(tween(260)) { -it / 6 } + fadeIn(tween(220))
+                        to == Routes.Login -> fadeIn(tween(420, delayMillis = 120)) + scaleIn(initialScale = 0.965f, animationSpec = tween(420))
+                        to == Routes.Home -> fadeIn(tween(420, delayMillis = 100)) + scaleIn(initialScale = 0.975f, animationSpec = tween(420))
+                        to != null && to in TabRoutes -> fadeIn(tween(260)) + scaleIn(initialScale = 0.985f, animationSpec = tween(260))
+                        else -> slideInHorizontally(tween(340)) { -it / 7 } + fadeIn(tween(280)) + scaleIn(initialScale = 0.985f, animationSpec = tween(340))
                     }
                 },
                 exitTransition = {
                     val to = targetState.destination.route
-                    if (to != null && to in TabRoutes) fadeOut(tween(120))
-                    else slideOutHorizontally(tween(260)) { it / 8 } + fadeOut(tween(140))
+                    if (to != null && to in TabRoutes) fadeOut(tween(150)) + scaleOut(targetScale = 0.99f, animationSpec = tween(150))
+                    else slideOutHorizontally(tween(320)) { it / 9 } + fadeOut(tween(180)) + scaleOut(targetScale = 0.985f, animationSpec = tween(320))
                 },
-                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(260)) { it / 8 } },
-                popExitTransition = { slideOutHorizontally(tween(260)) { -it / 6 } + fadeOut(tween(160)) }
+                popEnterTransition = { fadeIn(tween(280)) + slideInHorizontally(tween(320)) { it / 9 } + scaleIn(initialScale = 0.985f, animationSpec = tween(320)) },
+                popExitTransition = { slideOutHorizontally(tween(300)) { -it / 8 } + fadeOut(tween(180)) + scaleOut(targetScale = 0.985f, animationSpec = tween(300)) }
             ) {
                 composable(Routes.Splash) {
                     AnimatedSplashScreen(
