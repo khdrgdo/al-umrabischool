@@ -1,0 +1,25 @@
+name: Web typecheck (feature branch)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/flutter-integration]
+    paths: ["src/**", "package.json", ".github/workflows/web-typecheck.yml"]
+
+jobs:
+  tsc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run verify:migrations
+        continue-on-error: true
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://c--8b91830b-7424-4960-81c7-67e94cdfd28d-prod.lovable.cloud
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_Cfv0pugkUHNlXrkWNX45JQ_ebr24viE
