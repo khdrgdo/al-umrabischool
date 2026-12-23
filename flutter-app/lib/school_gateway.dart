@@ -131,18 +131,7 @@ class ConnectedSchool implements SchoolGateway {
     if (r.status == 401) throw const SchoolFailure(SchoolIssue.expired);
     if (r.status == 403) throw const SchoolFailure(SchoolIssue.blocked);
     _success(r.status);
-    final dash = validateGuardianDashboard(r.body);
-    // Notices with targeting and read state come from parent_get_notices (migration 0016).
-    // If that function is not deployed yet, keep the dashboard's own announcements.
-    final n = await _api('/rest/v1/rpc/parent_get_notices', session: session);
-    if (n.status == 401) throw const SchoolFailure(SchoolIssue.expired);
-    if (n.status >= 200 && n.status < 300 && n.body['_list'] is List) {
-      return validateGuardianDashboard({
-        ...r.body,
-        'announcements': n.body['_list'],
-      });
-    }
-    return dash;
+    return validateGuardianDashboard(r.body);
   }
 
   @override
@@ -275,12 +264,12 @@ Record validateGuardianDashboard(Record payload) {
       for (final n in recordsOrEmpty(payload['announcements']))
         if (value(n, 'id').isNotEmpty &&
             seenNotices.add(value(n, 'id')) &&
+            // The server (parent_get_dashboard_data, migration 0018) already
+            // returns only notices that match this guardian's own children.
+            // It does not send student_id, so require at least one linked
+            // child with notifications on instead of matching a child id.
             (n['targeted'] != true ||
-                children.any(
-                  (c) =>
-                      value(c, 'id') == value(n, 'student_id') &&
-                      c['receives_notifications'] == true,
-                )))
+                children.any((c) => c['receives_notifications'] == true)))
           n,
     ],
     'events': recordsOrEmpty(payload['events']),
