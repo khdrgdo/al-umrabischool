@@ -22,6 +22,7 @@ Future<void> setup(
   double scale = 1,
   bool splash = false,
   SchoolGateway? gateway,
+  DateTime Function()? now,
 }) async {
   t.view.devicePixelRatio = 1;
   t.view.physicalSize = size;
@@ -35,7 +36,7 @@ Future<void> setup(
       child: AlumrabiApp(
         gateway: gateway ?? PrivateSchool(seed: fixture),
         initialMode: theme,
-        clock: () => DateTime(2026, 12, 22, 8, 30),
+        clock: now ?? () => DateTime(2026, 12, 22, 8, 30),
         showSplash: splash,
       ),
     ),
@@ -115,6 +116,15 @@ void main() {
     final icons = FontLoader('MaterialIcons');
     icons.addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
+    final brands = FontLoader(
+      'packages/font_awesome_flutter/FontAwesomeBrands',
+    );
+    brands.addFont(
+      rootBundle.load(
+        'packages/font_awesome_flutter/lib/fonts/fa-brands-400.ttf',
+      ),
+    );
+    await brands.load();
   });
   testWidgets(
     'flat RTL disc withdraws then the destination lifts in both directions',
@@ -324,7 +334,8 @@ void main() {
   ) async {
     final local = FakeDevice()..biometricAvailable = true;
     mockChannel(portalDeviceChannel, local.call);
-    await setup(t);
+    var now = DateTime(2026, 12, 22, 8, 30);
+    await setup(t, now: () => now);
     await login(t);
     await tab(t, 4);
     await openSettings(t);
@@ -343,6 +354,13 @@ void main() {
     expect(local.biometrics.values.single, isTrue);
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await t.pump();
+    now = now.add(const Duration(minutes: 2));
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pumpAndSettle();
+    expect(find.text('التطبيق مقفل'), findsNothing);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await t.pump();
+    now = now.add(const Duration(minutes: 5));
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await t.pumpAndSettle();
     expect(find.text('التطبيق مقفل'), findsOneWidget);
@@ -360,6 +378,7 @@ void main() {
     await login(t);
     expect(find.text('التطبيق مقفل'), findsOneWidget);
     await press(t, find.text('تسجيل الخروج'));
+    await press(t, find.text('تأكيد تسجيل الخروج'));
     expect(find.byKey(const Key('login-submit')), findsOneWidget);
     await login(t, code: 'FAMILY-411');
     expect(find.text('التطبيق مقفل'), findsNothing);
@@ -403,6 +422,115 @@ void main() {
       expect(find.text('اقتراح لترتيب الجدول'), findsOneWidget);
       await capture(t, '26-report-preview-dark-narrow');
       expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'connected report waits for school receipt, refreshes, and restores session',
+    (t) async {
+      final device = FakeDevice();
+      mockChannel(portalDeviceChannel, device.call);
+      final data = await PrivateSchool(seed: fixture).source;
+      final dashboard = {
+        ...data,
+        'guardian': {
+          ...data['guardian'] as Record,
+          'id': 'fixture-family',
+          'status': 'active',
+        },
+      };
+      var loaded = 0, sent = 0, signIns = 0, renewals = 0;
+      final gateway = ConnectedSchool(
+        live: true,
+        request: (uri, {required method, required headers, payload}) async {
+          if (uri.path.endsWith('school-contact')) {
+            return (
+              status: 200,
+              body: {
+                ...data['school'] as Record,
+                'whatsapp_number': '15550100000',
+                'facebook_url': 'https://www.facebook.com/synthetic-school',
+              },
+            );
+          }
+          if (uri.path.endsWith('/token')) {
+            if (uri.queryParameters['grant_type'] == 'refresh_token') {
+              expect(payload, {'refresh_token': 'fixture-refresh'});
+              renewals++;
+            } else {
+              signIns++;
+            }
+            return (
+              status: 200,
+              body: {
+                'access_token': 'fixture-access',
+                'refresh_token': 'fixture-refresh',
+              },
+            );
+          }
+          expect(headers['Authorization'], 'Bearer fixture-access');
+          if (uri.path.endsWith('parent_get_dashboard_data')) {
+            loaded++;
+            return (status: 200, body: dashboard);
+          }
+          if (uri.path.endsWith('parent_submit_report')) {
+            sent++;
+            expect(payload, {
+              'p_category': 'suggestion',
+              'p_body': 'بلاغ تجريبي للتطبيق',
+              'p_student_id': null,
+              'p_app_version': '1.4.1',
+              'p_device': null,
+            });
+            return sent == 1
+                ? (status: 200, body: {'error': 'RATE_LIMITED'})
+                : (status: 200, body: {'ok': true, 'id': 'fixture-report'});
+          }
+          return (status: 204, body: <String, dynamic>{});
+        },
+      );
+      await setup(t, gateway: gateway);
+      await login(t, code: '123456');
+      expect(signIns, 1);
+      expect(device.savedSession?['refresh'], 'fixture-refresh');
+      await t.drag(
+        find.byKey(const PageStorageKey('warm-home')),
+        const Offset(0, 420),
+      );
+      await t.pumpAndSettle();
+      expect(loaded, 2);
+      await tab(t, 4);
+      await visitFinder(t, find.text('تواصل مع المدرسة'));
+      expect(find.byKey(const ValueKey('contact-whatsapp')), findsOneWidget);
+      expect(find.byKey(const ValueKey('contact-facebook')), findsOneWidget);
+      await capture(t, 'contact-brand-icons');
+      await press(t, find.byTooltip('رجوع'));
+      await visitFinder(t, find.text('الإبلاغ عن مشكلة'));
+      await capture(t, 'report-connected');
+      await press(t, find.text('اقتراح'));
+      await t.enterText(
+        find.byKey(const Key('report-note')),
+        'بلاغ تجريبي للتطبيق',
+      );
+      await press(t, find.byKey(const Key('report-send')));
+      expect(find.text(SchoolIssue.reportLimited.message), findsOneWidget);
+      expect(find.text('استلمت المدرسة البلاغ'), findsNothing);
+      expect(find.text('بلاغ تجريبي للتطبيق'), findsOneWidget);
+      await press(t, find.byKey(const Key('report-send')));
+      expect(find.text('استلمت المدرسة البلاغ'), findsOneWidget);
+      expect(sent, 2);
+      await capture(t, 'report-receipt-fixture');
+      await t.pumpWidget(const SizedBox());
+      await setup(t, gateway: gateway);
+      expect(signIns, 1);
+      expect(renewals, 1);
+      expect(find.byKey(const Key('login-submit')), findsNothing);
+      await tab(t, 4);
+      await openSettings(t);
+      await visitFinder(t, find.text('تسجيل الخروج'));
+      await press(t, find.widgetWithText(FilledButton, 'تسجيل الخروج'));
+      expect(device.savedSession, isNull);
+      expect(find.byKey(const Key('login-submit')), findsOneWidget);
     },
   );
 
@@ -709,7 +837,9 @@ void main() {
     await login(t, code: 'FAMILY-411');
     expect(find.text('فاطمة عبد الرحمن حسن'), findsOneWidget);
     await tab(t, 4);
-    await press(t, find.text('تسجيل الخروج'));
+    expect(find.text('تسجيل الخروج'), findsNothing);
+    await openSettings(t);
+    await visitFinder(t, find.text('تسجيل الخروج'));
     await press(t, find.widgetWithText(FilledButton, 'تسجيل الخروج'));
     expect(find.text('فاطمة عبد الرحمن حسن'), findsNothing);
     await login(t, code: 'FAMILY-412');
@@ -860,6 +990,7 @@ void mockChannel(
 
 class FakeDevice {
   String? theme;
+  Map<String, String>? savedSession;
   bool biometricAvailable = false;
   final pins = <String, String>{};
   final biometrics = <String, bool>{};
@@ -869,6 +1000,14 @@ class FakeDevice {
     final args = c.arguments as Map? ?? {};
     final scope = args['scope'] as String? ?? '';
     switch (c.method) {
+      case 'loadSession':
+        return savedSession;
+      case 'saveSession':
+        savedSession = {'scope': scope, 'refresh': args['refresh'] as String};
+        return true;
+      case 'clearSession':
+        savedSession = null;
+        return true;
       case 'getTheme':
         return theme;
       case 'setTheme':

@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'school_gateway.dart';
 import 'private_school.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
@@ -26,9 +27,7 @@ Future<void> main() async {
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   const live = bool.fromEnvironment('ALUMRABI_LIVE_GUARDIAN_APPROVED');
   runApp(
-    AlumrabiApp(
-      gateway: live ? const ConnectedSchool() : PrivateSchool(),
-    ),
+    AlumrabiApp(gateway: live ? const ConnectedSchool() : PrivateSchool()),
   );
 }
 
@@ -72,6 +71,19 @@ class _AlumrabiAppState extends State<AlumrabiApp>
   SchoolIssue? loginIssue;
   bool refreshing = false, covered = false, locked = false, background = false;
   bool unlockBusy = false;
+  static const _lockGrace = Duration(minutes: 5);
+  final _uptime = Stopwatch()..start();
+  Duration? _backgroundAt;
+  Duration get _elapsed =>
+      widget.clock == null
+          ? _uptime.elapsed
+          : widget.clock!().difference(DateTime.utc(2026));
+  bool get persistSession =>
+      widget.gateway is ConnectedSchool &&
+      (widget.gateway as ConnectedSchool).live;
+  late bool restoring = persistSession;
+  bool restoreFailed = false;
+  bool signingOut = false;
   final profile = ValueNotifier<DeviceProfile>(unavailableDevice);
   DateTime? lastLoaded;
   String? get scope =>
@@ -119,7 +131,7 @@ class _AlumrabiAppState extends State<AlumrabiApp>
         final result = await widget.device.profile(g);
         if (mounted && epoch == turn) {
           profile.value = result;
-          if (background && result.pin) {
+          if (background && result.pin && covered) {
             setState(() => locked = true);
           }
         }
@@ -195,6 +207,100 @@ class _AlumrabiAppState extends State<AlumrabiApp>
     WidgetsBinding.instance.addObserver(this);
     unawaited(loadContacts());
     unawaited(loadTheme());
+    if (persistSession) unawaited(restore());
+  }
+
+  Future<void> restore() async {
+    if (!mounted) return;
+    setState(() {
+      restoring = true;
+      restoreFailed = false;
+    });
+    final turn = ++epoch;
+    try {
+      final saved = await widget.device.savedSession();
+      if (saved == null || !mounted || turn != epoch) return;
+      final local = await widget.device.profile(saved.scope);
+      final token = await widget.gateway.renew(
+        SchoolSession('', saved.refresh),
+      );
+      if (!mounted || turn != epoch) return;
+      // The refresh token may rotate even if the dashboard then fails offline.
+      await widget.device.saveSession(saved.scope, token.refreshToken);
+      final d = await widget.gateway.dashboard(token);
+      if (!mounted || turn != epoch) return;
+      if (value(d['guardian'] as Record, 'id') != saved.scope) {
+        forget(revoke: false, issue: SchoolIssue.expired);
+        return;
+      }
+      profile.value = local;
+      setState(() {
+        session = token;
+        data = d;
+        lastLoaded = stamp();
+        locked = local.pin; // A new process has no trusted elapsed time.
+        covered = locked || background;
+        animateLaunch = false;
+      });
+      entry.value = 1;
+    } on SchoolFailure catch (e) {
+      if (!mounted || turn != epoch) return;
+      if (e.issue == SchoolIssue.expired || e.issue == SchoolIssue.blocked) {
+        forget(issue: e.issue);
+      } else {
+        setState(() => restoreFailed = true);
+      }
+    } catch (_) {
+      if (mounted && turn == epoch) setState(() => restoreFailed = true);
+    } finally {
+      if (mounted && turn == epoch) setState(() => restoring = false);
+    }
+  }
+
+  Future<void> confirmHiddenLogout() async {
+    if (signingOut) return;
+    final context = nav.currentContext;
+    if (context == null) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder:
+          (c) => AlertDialog(
+            title: const Text('تسجيل الخروج؟'),
+            content: const Text(
+              'ستحتاج إلى رقم الحساب وكلمة المرور للدخول مرة أخرى.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(c, false),
+                child: const Text('إلغاء'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(c, true),
+                child: const Text('تسجيل الخروج'),
+              ),
+            ],
+          ),
+    );
+    if (confirmed == true && mounted) await finishLogout();
+  }
+
+  Future<void> finishLogout() async {
+    if (signingOut) return;
+    signingOut = true;
+    try {
+      if (persistSession) await widget.device.clearSession();
+      if (mounted) forget(revoke: true, clearSaved: false);
+    } catch (_) {
+      if (mounted) {
+        messages.currentState?.showSnackBar(
+          const SnackBar(
+            content: Text('تعذّر حذف الجلسة من هذا الجهاز. حاول مرة أخرى.'),
+          ),
+        );
+      }
+    } finally {
+      signingOut = false;
+    }
   }
 
   Future<void> loadContacts() async {
@@ -218,24 +324,39 @@ class _AlumrabiAppState extends State<AlumrabiApp>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
+      if (!background) _backgroundAt = _elapsed;
       background = true;
       if (data != null) {
         FocusManager.instance.primaryFocus?.unfocus();
         setState(() {
           covered = true;
-          locked = profile.value.pin;
         });
       }
     } else if (state == AppLifecycleState.resumed) {
+      final left = _backgroundAt;
+      _backgroundAt = null;
       background = false;
-      if (data != null && covered && !locked) unawaited(refresh());
+      if (data != null && covered) {
+        final away = left == null ? _lockGrace : _elapsed - left;
+        if (profile.value.pin && (away >= _lockGrace || away.isNegative)) {
+          setState(() => locked = true);
+        }
+        if (!locked) unawaited(refresh());
+      }
     }
   }
 
-  void forget({SchoolIssue? issue, bool revoke = false}) {
+  void forget({
+    SchoolIssue? issue,
+    bool revoke = false,
+    bool clearSaved = true,
+  }) {
     final previous = session;
     final priorScope = scope;
     epoch++;
+    if (persistSession && clearSaved) {
+      unawaited(widget.device.clearSession().catchError((Object _) {}));
+    }
     if (priorScope != null && unlockBusy) {
       unawaited(widget.device.lockAction('cancelBiometric', priorScope));
     }
@@ -245,6 +366,8 @@ class _AlumrabiAppState extends State<AlumrabiApp>
     if (mounted) {
       setState(() {
         session = null;
+        restoring = false;
+        restoreFailed = false;
         data = null;
         markStart = null;
         refreshing = false;
@@ -271,6 +394,11 @@ class _AlumrabiAppState extends State<AlumrabiApp>
         if (e.issue != SchoolIssue.expired) rethrow;
         final next = await widget.gateway.renew(session!);
         if (!mounted || turn != epoch) return;
+        final currentScope = scope;
+        if (persistSession && currentScope != null && !signingOut) {
+          await widget.device.saveSession(currentScope, next.refreshToken);
+        }
+        if (!mounted || turn != epoch || signingOut) return;
         session = next;
         updated = await widget.gateway.dashboard(next);
       }
@@ -310,6 +438,32 @@ class _AlumrabiAppState extends State<AlumrabiApp>
           SnackBar(content: Text(e.issue.message)),
         );
       }
+    } catch (_) {
+      if (mounted && turn == epoch) setState(() => refreshing = false);
+    }
+  }
+
+  Future<void> submitReport(String category, String body) async {
+    final previous = session;
+    final turn = epoch;
+    if (previous == null || locked || covered) {
+      throw const SchoolFailure(SchoolIssue.expired);
+    }
+    try {
+      await widget.gateway.submitReport(previous, category, body);
+    } on SchoolFailure catch (e) {
+      if (e.issue != SchoolIssue.expired) rethrow;
+      // Retry only after an explicit HTTP 401, never on an ambiguous timeout.
+      await refresh();
+      final next = session;
+      if (next == null ||
+          identical(previous, next) ||
+          epoch != turn ||
+          locked ||
+          covered) {
+        rethrow;
+      }
+      await widget.gateway.submitReport(next, category, body);
     }
   }
 
@@ -332,7 +486,15 @@ class _AlumrabiAppState extends State<AlumrabiApp>
     try {
       token = await widget.gateway.signIn(account, password);
       d = await widget.gateway.dashboard(token);
-      local = await widget.device.profile(value(d['guardian'] as Record, 'id'));
+      final guardianScope = value(d['guardian'] as Record, 'id');
+      local = await widget.device.profile(guardianScope);
+      if (persistSession && mounted && turn == epoch) {
+        try {
+          await widget.device.saveSession(guardianScope, token.refreshToken);
+        } catch (_) {
+          throw const DeviceSettingIssue();
+        }
+      }
     } on DeviceSettingIssue {
       if (token != null) {
         unawaited(widget.gateway.signOut(token).catchError((Object _) {}));
@@ -403,7 +565,7 @@ class _AlumrabiAppState extends State<AlumrabiApp>
                       profile.value.biometric &&
                       profile.value.biometricAvailable,
                   unlock: unlock,
-                  signOut: () => forget(revoke: true),
+                  signOut: finishLogout,
                 ),
               )
             else if (covered)
@@ -429,10 +591,7 @@ class _AlumrabiAppState extends State<AlumrabiApp>
                               onPressed: refresh,
                               child: const Text('إعادة المحاولة'),
                             ),
-                          TextButton(
-                            onPressed: () => forget(revoke: true),
-                            child: const Text('تسجيل الخروج'),
-                          ),
+                          _ProtectedLogout(signOut: finishLogout),
                         ],
                       ),
                     ),
@@ -443,6 +602,37 @@ class _AlumrabiAppState extends State<AlumrabiApp>
         ),
     home: Builder(
       builder: (c) {
+        if (restoring || restoreFailed) {
+          return Scaffold(
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (restoring) const CircularProgressIndicator(),
+                    const SizedBox(height: 16),
+                    Text(
+                      restoring
+                          ? 'جارٍ استعادة حسابك'
+                          : 'تعذّر استعادة الحساب الآن. تحقّق من الاتصال.',
+                    ),
+                    if (restoreFailed) ...[
+                      FilledButton(
+                        onPressed: restore,
+                        child: const Text('إعادة المحاولة'),
+                      ),
+                      TextButton(
+                        onPressed: confirmHiddenLogout,
+                        child: const Text('تسجيل الخروج'),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
         final dashboard = data;
         final loggedIn = dashboard != null;
         final reduced = MediaQuery.disableAnimationsOf(c);
@@ -480,9 +670,11 @@ class _AlumrabiAppState extends State<AlumrabiApp>
                         changeBadge: changeBadge,
                         lastLoaded: lastLoaded,
                         contacts: publicContacts,
-                        signOut: () => forget(revoke: true),
+                        signOut: finishLogout,
                         refresh: refresh,
                         readNotices: readNotices,
+                        sendReport:
+                            widget.gateway.sendsReports ? submitReport : null,
                       ),
                     ),
                   ),
@@ -1105,6 +1297,7 @@ class Portal extends StatefulWidget {
     required this.signOut,
     required this.refresh,
     required this.readNotices,
+    this.sendReport,
     required this.entry,
     required this.profile,
     required this.adjustLock,
@@ -1122,6 +1315,7 @@ class Portal extends StatefulWidget {
   final ThemeMode mode;
   final ValueChanged<ThemeMode> changeMode;
   final VoidCallback signOut;
+  final Future<void> Function(String category, String body)? sendReport;
   final Future<void> Function() refresh;
   final Future<void> Function(List<String>) readNotices;
   final Animation<double> entry;
@@ -1476,10 +1670,11 @@ class _PortalState extends State<Portal> {
       lastLoaded: widget.lastLoaded,
       signOut: logout,
       showContacts: contacts,
+      connected: widget.sendReport != null,
     ),
   );
   void contacts() => push(_SchoolHelp(widget.contacts));
-  void report() => push(const _SchoolReport());
+  void report() => push(_SchoolReport(widget.sendReport));
   int get unreadCount =>
       rows(widget.data['announcements'])
           .where((e) => e['read_at'] == null && !read.contains(value(e, 'id')))
@@ -1495,7 +1690,7 @@ class _PortalState extends State<Portal> {
             ),
             title: _warmText(c, 'تسجيل الخروج؟', size: 20, weight: 700),
             content: const Text(
-              'ستُنهى هذه الجلسة وتُزال البيانات المحفوظة في الذاكرة.',
+              'ستحتاج إلى رقم الحساب وكلمة المرور للدخول مرة أخرى.',
             ),
             actions: [
               TextButton(
@@ -1533,10 +1728,7 @@ class _PortalState extends State<Portal> {
             onPressed: widget.refresh,
             child: const Text('إعادة التحقق'),
           ),
-          TextButton(
-            onPressed: widget.signOut,
-            child: const Text('تسجيل الخروج'),
-          ),
+          TextButton(onPressed: logout, child: const Text('تسجيل الخروج')),
         ]),
       );
     }
@@ -1608,7 +1800,6 @@ class _PortalState extends State<Portal> {
                 changePhoto: (k) => _changePhoto(k),
                 removePhoto: (k) => _changePhoto(k, remove: true),
                 settings: settings,
-                logout: logout,
                 assistantSource: assistantSource,
                 scheduleSource: moreScheduleSource,
                 entries: [
@@ -1808,7 +1999,11 @@ class _PortalState extends State<Portal> {
                                 },
                                 child: KeyedSubtree(
                                   key: ValueKey(routeKey),
-                                  child: content,
+                                  child: RefreshIndicator(
+                                    key: const Key('portal-pull-refresh'),
+                                    onRefresh: widget.refresh,
+                                    child: content,
+                                  ),
                                 ),
                               ),
                             ),
@@ -2074,7 +2269,12 @@ class _KAnnouncementsState extends State<KAnnouncements> {
                     ),
                     if (!events && !isRead(e))
                       _warmText(c, 'غير مقروء', size: 11, color: tone.red),
-                    if (!events && {'high', 'important', 'urgent'}.contains(value(e, 'priority')))
+                    if (!events &&
+                        {
+                          'high',
+                          'important',
+                          'urgent',
+                        }.contains(value(e, 'priority')))
                       _warmText(c, 'مهم', size: 11, color: tone.red),
                   ],
                 ),
