@@ -601,6 +601,7 @@ class _WarmHomeState extends State<_WarmHome> {
     Widget step(Widget child, double a, double b, double y) =>
         _AuthStage(entry: widget.entry, begin: a, end: b, dy: y, child: child);
     return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
       key: const PageStorageKey('warm-home'),
       padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
       children: [
@@ -1139,6 +1140,7 @@ class _WarmPageList extends StatelessWidget {
   final bool dock;
   @override
   Widget build(BuildContext c) => ListView(
+    physics: const AlwaysScrollableScrollPhysics(),
     key: PageStorageKey(keyName),
     controller: controller,
     keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -1481,7 +1483,6 @@ class _WarmMore extends StatelessWidget {
     required this.settings,
     required this.unread,
     required this.entries,
-    required this.logout,
     required this.assistantSource,
     required this.scheduleSource,
   });
@@ -1493,7 +1494,6 @@ class _WarmMore extends StatelessWidget {
   final VoidCallback settings;
   final int unread;
   final List<_SchoolNav> entries;
-  final VoidCallback logout;
   final GlobalKey assistantSource, scheduleSource;
   Future<void> _showPhotos(BuildContext context) async {
     if (photosBusy) return;
@@ -1611,7 +1611,6 @@ class _WarmMore extends StatelessWidget {
                   icon: Icons.photo_camera_outlined,
                   onTap: () => _showPhotos(c),
                 ),
-                _surfaceRow(c, 'تسجيل الخروج', onTap: logout),
               ]),
             ],
           ),

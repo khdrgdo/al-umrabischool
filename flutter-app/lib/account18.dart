@@ -36,6 +36,7 @@ class _AccountSettings extends StatefulWidget {
     required this.lastLoaded,
     required this.signOut,
     required this.showContacts,
+    required this.connected,
   });
   final Record guardian;
   final ThemeMode mode;
@@ -45,6 +46,7 @@ class _AccountSettings extends StatefulWidget {
   final Future<void> Function(bool) changeBadge;
   final DateTime? lastLoaded;
   final VoidCallback signOut, showContacts;
+  final bool connected;
   @override
   State<_AccountSettings> createState() => _AccountSettingsState();
 }
@@ -270,8 +272,14 @@ class _AccountSettingsState extends State<_AccountSettings> {
                   _surfaceRow(
                     c,
                     'مزامنة المدرسة',
-                    subtitle: 'غير متصلة في هذه النسخة',
-                    icon: Icons.cloud_off_outlined,
+                    subtitle:
+                        widget.connected
+                            ? 'تُحدّث من حساب المدرسة'
+                            : 'نسخة تجريبية غير متصلة',
+                    icon:
+                        widget.connected
+                            ? Icons.cloud_outlined
+                            : Icons.cloud_off_outlined,
                   ),
                   _surfaceRow(
                     c,
@@ -336,8 +344,7 @@ class _LocalPrivacy extends StatelessWidget {
         _surfaceRow(
           c,
           'البلاغات',
-          subtitle:
-              'المسودة مؤقتة ولا تُرسل من التطبيق. لا تكتب بيانات طالب أو كلمة مرور.',
+          subtitle: 'لا تكتب بيانات حساسة أو كلمة مرور في البلاغ.',
           icon: Icons.flag_outlined,
         ),
       ]),
@@ -372,19 +379,51 @@ class _SchoolHelp extends StatelessWidget {
 }
 
 class _SchoolReport extends StatefulWidget {
-  const _SchoolReport();
+  const _SchoolReport(this.send);
+  final Future<void> Function(String category, String body)? send;
   @override
   State<_SchoolReport> createState() => _SchoolReportState();
 }
 
 class _SchoolReportState extends State<_SchoolReport> {
   final note = TextEditingController();
-  String type = 'مشكلة';
+  static const labels = {
+    'bug': 'مشكلة',
+    'question': 'سؤال',
+    'suggestion': 'اقتراح',
+  };
+  String type = 'bug';
   String? error;
+  bool sending = false, received = false;
   @override
   void dispose() {
     note.dispose();
     super.dispose();
+  }
+
+  Future<void> submit() async {
+    final send = widget.send;
+    if (send == null || sending || received) return;
+    final text = note.text.trim();
+    if (text.runes.length < 5 || text.runes.length > 500) {
+      setState(() => error = SchoolIssue.reportInvalid.message);
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    setState(() {
+      sending = true;
+      error = null;
+    });
+    try {
+      await send(type, text);
+      if (!mounted) return;
+      note.clear();
+      setState(() => received = true);
+    } on SchoolFailure catch (e) {
+      if (mounted) setState(() => error = e.issue.message);
+    } finally {
+      if (mounted) setState(() => sending = false);
+    }
   }
 
   void preview() {
@@ -409,7 +448,10 @@ class _SchoolReportState extends State<_SchoolReport> {
                   wave: false,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [_heading(c, type), _warmText(c, text, size: 15)],
+                    children: [
+                      _heading(c, labels[type]!),
+                      _warmText(c, text, size: 15),
+                    ],
                   ),
                 ),
               ], keyName: 'report-preview'),
@@ -422,54 +464,85 @@ class _SchoolReportState extends State<_SchoolReport> {
   Widget build(BuildContext c) => Secondary(
     title: 'الإبلاغ عن مشكلة',
     body: _WarmPageList([
-      const _QuietNotice(
-        'إنشاء مسودة فقط',
-        'إرسال البلاغ للمدرسة غير متاح الآن. لا تُدرج بيانات طالب أو كلمات مرور.',
-        Icons.flag_outlined,
-      ),
-      _WarmPanel(
-        wave: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _heading(c, 'نوع البلاغ'),
-            Wrap(
-              spacing: 7,
-              runSpacing: 5,
-              children: [
-                for (final s in ['مشكلة', 'سؤال', 'اقتراح'])
-                  ChoiceChip(
-                    label: Text(s),
-                    selected: type == s,
-                    onSelected: (_) => setState(() => type = s),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('report-note'),
-              controller: note,
-              enableIMEPersonalizedLearning: false,
-              maxLength: 500,
-              minLines: 3,
-              maxLines: 6,
-              onChanged: (_) {
-                if (error != null) setState(() => error = null);
-              },
-              decoration: InputDecoration(
-                labelText: 'وصف مختصر',
-                errorText: error,
-              ),
-            ),
-            FilledButton.icon(
-              key: const Key('report-preview-action'),
-              onPressed: preview,
-              icon: const Icon(Icons.article_outlined),
-              label: const Text('مراجعة المسودة'),
-            ),
-          ],
+      if (received)
+        const _QuietNotice(
+          'استلمت المدرسة البلاغ',
+          'أُضيف البلاغ إلى قائمة مراجعة الإدارة.',
+          Icons.check_circle_outline,
+        )
+      else if (widget.send == null)
+        const _QuietNotice(
+          'إنشاء مسودة فقط',
+          'إرسال البلاغ للمدرسة غير متاح الآن. لا تُدرج بيانات طالب أو كلمات مرور.',
+          Icons.flag_outlined,
         ),
-      ),
+      if (!received)
+        _WarmPanel(
+          wave: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _heading(c, 'نوع البلاغ'),
+              if (widget.send != null)
+                const Text(
+                  'يصل البلاغ لإدارة المدرسة. لا تكتب كلمة مرور أو بيانات حساسة.',
+                ),
+              Wrap(
+                spacing: 7,
+                runSpacing: 5,
+                children: [
+                  for (final s in labels.keys)
+                    ChoiceChip(
+                      label: Text(labels[s]!),
+                      selected: type == s,
+                      onSelected:
+                          sending ? null : (_) => setState(() => type = s),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                key: const Key('report-note'),
+                controller: note,
+                enabled: !sending,
+                enableIMEPersonalizedLearning: false,
+                maxLength: 500,
+                minLines: 3,
+                maxLines: 6,
+                onChanged: (_) {
+                  if (error != null) setState(() => error = null);
+                },
+                decoration: InputDecoration(
+                  labelText: 'وصف مختصر',
+                  errorText: error,
+                ),
+              ),
+              FilledButton.icon(
+                key: Key(
+                  widget.send == null ? 'report-preview-action' : 'report-send',
+                ),
+                onPressed:
+                    sending
+                        ? null
+                        : widget.send == null
+                        ? preview
+                        : submit,
+                icon: Icon(
+                  widget.send == null
+                      ? Icons.article_outlined
+                      : Icons.send_outlined,
+                ),
+                label: Text(
+                  sending
+                      ? 'جارٍ الإرسال…'
+                      : widget.send == null
+                      ? 'مراجعة المسودة'
+                      : 'إرسال البلاغ للمدرسة',
+                ),
+              ),
+            ],
+          ),
+        ),
     ], keyName: 'school-report'),
   );
 }
@@ -681,6 +754,41 @@ class _GateOverlayState extends State<_GateOverlay> {
   Widget build(BuildContext context) => Overlay(initialEntries: [entry]);
 }
 
+class _ProtectedLogout extends StatefulWidget {
+  const _ProtectedLogout({required this.signOut});
+  final VoidCallback signOut;
+  @override
+  State<_ProtectedLogout> createState() => _ProtectedLogoutState();
+}
+
+class _ProtectedLogoutState extends State<_ProtectedLogout> {
+  bool confirm = false;
+  @override
+  Widget build(BuildContext c) =>
+      confirm
+          ? Column(
+            children: [
+              const Text('ستحتاج إلى رقم الحساب وكلمة المرور للدخول مرة أخرى.'),
+              Wrap(
+                children: [
+                  TextButton(
+                    onPressed: () => setState(() => confirm = false),
+                    child: const Text('إلغاء'),
+                  ),
+                  TextButton(
+                    onPressed: widget.signOut,
+                    child: const Text('تأكيد تسجيل الخروج'),
+                  ),
+                ],
+              ),
+            ],
+          )
+          : TextButton(
+            onPressed: () => setState(() => confirm = true),
+            child: const Text('تسجيل الخروج'),
+          );
+}
+
 class _DeviceGate extends StatefulWidget {
   const _DeviceGate({
     required this.hasBiometric,
@@ -782,13 +890,7 @@ class _DeviceGateState extends State<_DeviceGate> {
                         icon: const Icon(Icons.fingerprint_rounded),
                         label: const Text('الفتح بالبصمة'),
                       ),
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        foregroundColor: _WarmTone(c).red,
-                      ),
-                      onPressed: widget.signOut,
-                      child: const Text('تسجيل الخروج'),
-                    ),
+                    _ProtectedLogout(signOut: widget.signOut),
                   ],
                 ),
               ),

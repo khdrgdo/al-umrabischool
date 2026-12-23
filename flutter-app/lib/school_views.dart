@@ -1,17 +1,10 @@
 part of 'main.dart';
 
 List<Record> _published(Record s) =>
-    rows(s['grades'])
-        .where(
-          (x) =>
-              x['published'] != false &&
-              !{
-                'draft',
-                'in_review',
-                'unpublished',
-              }.contains(value(x, 'status')),
-        )
-        .toList();
+    rows(s['grades']).where((x) {
+      final state = value(x, 'status');
+      return x['published'] != false && (state.isEmpty || state == 'published');
+    }).toList();
 bool _isDaughter(Record s) => value(s, 'relation') == 'ابنة';
 bool _closedStudent(Record s) =>
     {'graduated', 'transferred'}.contains(value(s, 'status'));
@@ -169,8 +162,8 @@ class _ContactButtons extends StatelessWidget {
             runSpacing: 3,
             children: [
               for (final (whats, title, icon) in [
-                (true, 'واتساب', Icons.chat_outlined),
-                (false, 'فيسبوك', Icons.facebook_outlined),
+                (true, 'واتساب', FontAwesomeIcons.whatsapp),
+                (false, 'فيسبوك', FontAwesomeIcons.facebook),
               ])
                 Tooltip(
                   message:
@@ -182,7 +175,14 @@ class _ContactButtons extends StatelessWidget {
                       whats ? 'contact-whatsapp' : 'contact-facebook',
                     ),
                     onPressed: () => open(c, whats),
-                    icon: Icon(icon, size: 17, color: tone.red),
+                    icon: FaIcon(
+                      icon,
+                      size: 17,
+                      color:
+                          whats
+                              ? const Color(0xff17804c)
+                              : const Color(0xff1877f2),
+                    ),
                     label: Text(title, style: TextStyle(color: tone.ink)),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(48, 48),
@@ -534,8 +534,23 @@ class _CompactScheduleState extends State<_CompactSchedule> {
   }
 }
 
-String _term(Record x) =>
-    value(x, 'term', value(x, 'term_name', 'دون فصل محدد'));
+String _term(Record x) => switch (value(x, 'term', value(x, 'term_name'))) {
+  'term_1' || 'الفصل الأول' || 'الفصل الدراسي الأول' => 'الفصل الأول',
+  'term_2' || 'الفصل الثاني' || 'الفصل الدراسي الثاني' => 'الفصل الثاني',
+  'annual' || 'العام الدراسي' => 'العام الدراسي',
+  _ => 'دون فصل محدد',
+};
+String _assessmentType(Record x) => switch (value(x, 'assessment_type')) {
+  'midyear' || 'midterm' => 'امتحان منتصف العام',
+  'final' => 'الامتحان النهائي',
+  'teacher' || 'teacher_exam' => 'اختبار المعلّم',
+  'coursework' => 'أعمال السنة',
+  _ => switch (value(x, 'term', value(x, 'term_name'))) {
+    'midterm' => 'امتحان منتصف العام',
+    'final' => 'الامتحان النهائي',
+    _ => 'دون نوع محدد',
+  },
+};
 String _year(Record x) =>
     value(x, 'academic_year', value(x, 'academic_year_name', 'دون سنة محددة'));
 bool _hasScore(Record x) =>
@@ -579,7 +594,7 @@ class _AssessmentCard extends StatelessWidget {
           _heading(
             c,
             value(g, 'title', 'تقييم دراسي'),
-            sub: '${_term(g)} · ${_year(g)}',
+            sub: '${_term(g)} · ${_assessmentType(g)} · ${_year(g)}',
           ),
           if (value(g, 'graded_at').isNotEmpty)
             _warmText(
@@ -653,7 +668,7 @@ class _DetailedResults extends StatefulWidget {
 }
 
 class _DetailedResultsState extends State<_DetailedResults> {
-  String? term, year;
+  String? term, year, assessmentType;
   @override
   void didUpdateWidget(_DetailedResults old) {
     super.didUpdateWidget(old);
@@ -661,6 +676,10 @@ class _DetailedResultsState extends State<_DetailedResults> {
     if (value(old.student, 'id') != value(widget.student, 'id') ||
         !list.map(_term).contains(term)) {
       term = null;
+    }
+    if (value(old.student, 'id') != value(widget.student, 'id') ||
+        !list.map(_assessmentType).contains(assessmentType)) {
+      assessmentType = null;
     }
     if (value(old.student, 'id') != value(widget.student, 'id') ||
         !list.map(_year).contains(year)) {
@@ -675,12 +694,15 @@ class _DetailedResultsState extends State<_DetailedResults> {
           (a, b) => value(b, 'graded_at').compareTo(value(a, 'graded_at')),
         );
     final years = list.map(_year).toSet().toList(),
-        terms = list.map(_term).toSet().toList();
+        terms = list.map(_term).toSet().toList(),
+        types = list.map(_assessmentType).toSet().toList();
     final filtered =
         list
             .where(
               (x) =>
                   (term == null || _term(x) == term) &&
+                  (assessmentType == null ||
+                      _assessmentType(x) == assessmentType) &&
                   (year == null || _year(x) == year),
             )
             .toList();
@@ -710,7 +732,7 @@ class _DetailedResultsState extends State<_DetailedResults> {
     ) => DropdownButtonFormField<String>(
       value: sel ?? '',
       isExpanded: true,
-      key: ValueKey('$label/${value(widget.student, 'id')}'),
+      key: ValueKey('$label/${value(widget.student, 'id')}/$sel'),
       decoration: InputDecoration(labelText: label),
       items: [
         const DropdownMenuItem(value: '', child: Text('الكل')),
@@ -789,13 +811,20 @@ class _DetailedResultsState extends State<_DetailedResults> {
               terms,
               (x) => setState(() => term = x),
             ),
+            const SizedBox(height: 9),
+            filter(
+              'نوع التقييم',
+              assessmentType,
+              types,
+              (x) => setState(() => assessmentType = x),
+            ),
           ],
         ),
       ),
       if (bySubject.isEmpty)
         const _QuietNotice(
           'لا نتائج توافق الفلاتر',
-          'اختر فصلًا أو سنة مختلفة.',
+          'اختر فصلًا أو نوع تقييم أو سنة مختلفة.',
           Icons.filter_alt_outlined,
         )
       else
