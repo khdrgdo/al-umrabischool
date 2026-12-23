@@ -113,6 +113,13 @@
       "when": 1794146967264,
       "tag": "0015_parent_dashboard_fees_schedule",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1794233367264,
+      "tag": "0016_parent_app_notices_and_read_state",
+      "breakpoints": true
     }
   ]
 }

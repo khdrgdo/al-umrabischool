@@ -32,6 +32,7 @@ import { Route as AuthenticatedUsersRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedStudentsIndexRouteImport } from './routes/_authenticated/students.index'
 import { Route as AuthenticatedStudentsIdRouteImport } from './routes/_authenticated/students.$id'
 import { Route as ApiPublicParentAuthRouteImport } from './routes/api/public/parent-auth'
+import { Route as ApiPublicSchoolContactRouteImport } from './routes/api/public/school-contact'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -150,6 +151,11 @@ const ApiPublicParentAuthRoute = ApiPublicParentAuthRouteImport.update({
   path: '/api/public/parent-auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSchoolContactRoute = ApiPublicSchoolContactRouteImport.update({
+  id: '/api/public/school-contact',
+  path: '/api/public/school-contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/users': typeof AuthenticatedUsersRoute
   '/students/$id': typeof AuthenticatedStudentsIdRoute
   '/api/public/parent-auth': typeof ApiPublicParentAuthRoute
+  '/api/public/school-contact': typeof ApiPublicSchoolContactRoute
   '/students/': typeof AuthenticatedStudentsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/users': typeof AuthenticatedUsersRoute
   '/students/$id': typeof AuthenticatedStudentsIdRoute
   '/api/public/parent-auth': typeof ApiPublicParentAuthRoute
+  '/api/public/school-contact': typeof ApiPublicSchoolContactRoute
   '/students': typeof AuthenticatedStudentsIndexRoute
 }
 export interface FileRoutesById {
@@ -223,6 +231,7 @@ export interface FileRoutesById {
   '/_authenticated/users': typeof AuthenticatedUsersRoute
   '/_authenticated/students/$id': typeof AuthenticatedStudentsIdRoute
   '/api/public/parent-auth': typeof ApiPublicParentAuthRoute
+  '/api/public/school-contact': typeof ApiPublicSchoolContactRoute
   '/_authenticated/students/': typeof AuthenticatedStudentsIndexRoute
 }
 export interface FileRouteTypes {
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/users'
     | '/students/$id'
     | '/api/public/parent-auth'
+    | '/api/public/school-contact'
     | '/students/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -273,6 +283,7 @@ export interface FileRouteTypes {
     | '/users'
     | '/students/$id'
     | '/api/public/parent-auth'
+    | '/api/public/school-contact'
     | '/students'
   id:
     | '__root__'
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/_authenticated/users'
     | '/_authenticated/students/$id'
     | '/api/public/parent-auth'
+    | '/api/public/school-contact'
     | '/_authenticated/students/'
   fileRoutesById: FileRoutesById
 }
@@ -307,6 +319,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ParentRoute: typeof ParentRoute
   ApiPublicParentAuthRoute: typeof ApiPublicParentAuthRoute
+  ApiPublicSchoolContactRoute: typeof ApiPublicSchoolContactRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -472,6 +485,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicParentAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/school-contact': {
+      id: '/api/public/school-contact'
+      path: '/api/public/school-contact'
+      fullPath: '/api/public/school-contact'
+      preLoaderRoute: typeof ApiPublicSchoolContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -526,6 +546,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ParentRoute: ParentRoute,
   ApiPublicParentAuthRoute: ApiPublicParentAuthRoute,
+  ApiPublicSchoolContactRoute: ApiPublicSchoolContactRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

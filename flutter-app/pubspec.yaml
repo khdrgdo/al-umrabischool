@@ -1,0 +1,32 @@
+name: parent_flutter
+description: Al-Umrabi School parent portal.
+publish_to: none
+version: 1.4.0+18
+environment:
+  sdk: ^3.7.2
+dependencies:
+  collection: any
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/records.json
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: PlexArabic
+      fonts:
+        - asset: assets/fonts/plex_arabic_regular.ttf
+        - asset: assets/fonts/plex_arabic_medium.ttf
+          weight: 500
+        - asset: assets/fonts/plex_arabic_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/plex_arabic_bold.ttf
+          weight: 700

@@ -1,0 +1,2188 @@
+{
+  "guardian": {
+    "id": "guardian-410",
+    "account_code": "FAMILY-410",
+    "full_name": "ولي الأمر",
+    "phone": "",
+    "status": "active"
+  },
+  "children": [
+    {
+      "id": "child-1",
+      "student_number": "AUM-001",
+      "full_name": "أحمد عبد الرحمن حسن",
+      "status": "active",
+      "relation": "ابن",
+      "can_view_fees": true,
+      "receives_notifications": true,
+      "grade_name": "رياض أطفال — المستوى الثاني",
+      "section_name": "بنين — شعبة أ",
+      "grades": [],
+      "attendance": [
+        {
+          "date": "2026-12-21",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-20",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-17",
+          "status": "late",
+          "reason": null
+        },
+        {
+          "date": "2026-12-16",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-15",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-14",
+          "status": "absent",
+          "reason": null
+        },
+        {
+          "date": "2026-12-13",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-10",
+          "status": "present",
+          "reason": null
+        }
+      ],
+      "fees": {
+        "total_due": 600000.0,
+        "total_discounts": 50000.0,
+        "total_paid": 300000.0,
+        "payments": [
+          {
+            "amount": 300000.0,
+            "payment_method": "cash",
+            "receipt_number": "REF-R-001",
+            "created_at": "2026-11-12",
+            "fee_name": null
+          }
+        ],
+        "items": [
+          {
+            "name": "رسوم دراسية",
+            "description": "القسط الأساسي",
+            "amount": 480000.0,
+            "discount": 50000.0,
+            "paid": 180000.0,
+            "due_date": "2027-01-16",
+            "is_optional": false
+          },
+          {
+            "name": "رسوم أنشطة",
+            "description": null,
+            "amount": 120000.0,
+            "discount": 0.0,
+            "paid": 120000.0,
+            "due_date": "2026-12-12",
+            "is_optional": false
+          }
+        ],
+        "balance": null
+      },
+      "schedule": [
+        {
+          "weekday": 0,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 0,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 0,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 0,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 0,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 0,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 0,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 1,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 1,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 1,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 1,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 1,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 1,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 1,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 2,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 2,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 2,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 2,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 2,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 2,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 2,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 3,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 3,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 3,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 3,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 3,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 3,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 3,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 4,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 4,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 4,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 4,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 4,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 4,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 4,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        }
+      ],
+      "subjects": [
+        {
+          "subject_name": "اللغة العربية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "الرياضيات",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "العلوم",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "اللغة الإنجليزية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "التربية الإسلامية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "الاجتماعيات",
+          "teacher_name": null,
+          "weekly_periods": 5
+        }
+      ]
+    },
+    {
+      "id": "child-2",
+      "student_number": "AUM-002",
+      "full_name": "فاطمة عبد الرحمن حسن",
+      "status": "active",
+      "relation": "ابنة",
+      "can_view_fees": true,
+      "receives_notifications": true,
+      "grade_name": "الصف الرابع الأساسي",
+      "section_name": "بنات — شعبة ب",
+      "grades": [
+        {
+          "subject_name": "اللغة العربية",
+          "title": "امتحان نصف الفصل",
+          "term": "الفصل الأول",
+          "score": 88.0,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-12-12",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "الرياضيات",
+          "title": "امتحان نصف الفصل",
+          "term": "الفصل الأول",
+          "score": 92.5,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-12-05",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "العلوم",
+          "title": "امتحان نصف الفصل",
+          "term": "الفصل الأول",
+          "score": 45.0,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-11-28",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "التربية الإسلامية",
+          "title": "اختبار قصير",
+          "term": "الفصل الأول",
+          "score": 19.0,
+          "max_score": 20.0,
+          "pass_score": 10.0,
+          "is_absent": false,
+          "graded_at": "2026-11-21",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        }
+      ],
+      "attendance": [
+        {
+          "date": "2026-12-21",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-20",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-17",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-16",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-15",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-14",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-13",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-10",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-09",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-08",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-07",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-06",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-03",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-02",
+          "status": "present",
+          "reason": null
+        }
+      ],
+      "fees": {
+        "total_due": 900000.0,
+        "total_discounts": 0.0,
+        "total_paid": 900000.0,
+        "payments": [
+          {
+            "amount": 900000.0,
+            "payment_method": "bank",
+            "receipt_number": "REF-R-002",
+            "created_at": "2026-10-23",
+            "fee_name": null
+          }
+        ],
+        "items": [
+          {
+            "name": "رسوم دراسية",
+            "description": "القسط الأساسي",
+            "amount": 720000.0,
+            "discount": 0.0,
+            "paid": 720000.0,
+            "due_date": "2027-01-16",
+            "is_optional": false
+          },
+          {
+            "name": "رسوم أنشطة",
+            "description": null,
+            "amount": 180000.0,
+            "discount": 0.0,
+            "paid": 180000.0,
+            "due_date": "2026-12-12",
+            "is_optional": false
+          }
+        ],
+        "balance": null
+      },
+      "schedule": [
+        {
+          "weekday": 0,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 0,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 0,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 0,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 0,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 0,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 0,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 1,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 1,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 1,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 1,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 1,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 1,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 1,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 2,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 2,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 2,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 2,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 2,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 2,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 2,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 3,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 3,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 3,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 3,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 3,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 3,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 3,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 4,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 4,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 4,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 4,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 4,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 4,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 4,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        }
+      ],
+      "subjects": [
+        {
+          "subject_name": "اللغة العربية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "الرياضيات",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "العلوم",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "اللغة الإنجليزية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "التربية الإسلامية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "الاجتماعيات",
+          "teacher_name": null,
+          "weekly_periods": 5
+        }
+      ]
+    },
+    {
+      "id": "child-3",
+      "student_number": "AUM-003",
+      "full_name": "محمد عبد الرحمن حسن",
+      "status": "active",
+      "relation": "ابن",
+      "can_view_fees": false,
+      "receives_notifications": true,
+      "grade_name": "الصف الثاني المتوسط",
+      "section_name": "بنين — شعبة ج",
+      "grades": [
+        {
+          "subject_name": "اللغة الإنجليزية",
+          "title": "امتحان نصف الفصل",
+          "term": "الفصل الأول",
+          "score": 71.0,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-12-12",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "الرياضيات",
+          "title": "امتحان نصف الفصل",
+          "term": "الفصل الأول",
+          "score": null,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": true,
+          "graded_at": "2026-12-05",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "الجغرافيا",
+          "title": "اختبار قصير",
+          "term": "الفصل الأول",
+          "score": 38.0,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-11-28",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        }
+      ],
+      "attendance": [
+        {
+          "date": "2026-12-21",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-20",
+          "status": "excused",
+          "reason": "ظرف صحي"
+        },
+        {
+          "date": "2026-12-17",
+          "status": "absent",
+          "reason": null
+        },
+        {
+          "date": "2026-12-16",
+          "status": "absent",
+          "reason": null
+        },
+        {
+          "date": "2026-12-15",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-14",
+          "status": "late",
+          "reason": null
+        },
+        {
+          "date": "2026-12-13",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-10",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-09",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-08",
+          "status": "present",
+          "reason": null
+        }
+      ],
+      "fees": null,
+      "schedule": [
+        {
+          "weekday": 0,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 0,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 0,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 0,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 0,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 0,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 0,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 1,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 1,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 1,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 1,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 1,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 1,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 1,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 2,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 2,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 2,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 2,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 2,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 2,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 2,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 3,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 3,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 3,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 3,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 3,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 3,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 3,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 4,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 4,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 4,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 4,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 4,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 4,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 4,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        }
+      ],
+      "subjects": [
+        {
+          "subject_name": "اللغة العربية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "الرياضيات",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "العلوم",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "اللغة الإنجليزية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "التربية الإسلامية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "الاجتماعيات",
+          "teacher_name": null,
+          "weekly_periods": 5
+        }
+      ]
+    },
+    {
+      "id": "child-4",
+      "student_number": "AUM-004",
+      "full_name": "عائشة عبد الرحمن حسن",
+      "status": "active",
+      "relation": "ابنة",
+      "can_view_fees": true,
+      "receives_notifications": true,
+      "grade_name": "الصف الثالث الثانوي",
+      "section_name": "بنات — علمي",
+      "grades": [
+        {
+          "subject_name": "الفيزياء",
+          "title": "امتحان نصف الفصل",
+          "term": "الفصل الأول",
+          "score": 79.0,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-12-12",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "الكيمياء",
+          "title": "امتحان نصف الفصل",
+          "term": "الفصل الأول",
+          "score": 84.0,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-12-05",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "الأحياء",
+          "title": "امتحان نصف الفصل",
+          "term": "الفصل الأول",
+          "score": 90.0,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-11-28",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "اللغة العربية",
+          "title": "اختبار قصير",
+          "term": "الفصل الأول",
+          "score": 17.5,
+          "max_score": 20.0,
+          "pass_score": 10.0,
+          "is_absent": false,
+          "graded_at": "2026-11-21",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "الرياضيات",
+          "title": "اختبار نهاية الفصل",
+          "term": "الفصل الثاني",
+          "score": null,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": true,
+          "graded_at": "2026-06-01",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٥ / ٢٠٢٦",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "الجغرافيا",
+          "title": "واجب قصير",
+          "term": "الفصل الأول",
+          "score": null,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-12-15",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": true
+        },
+        {
+          "subject_name": "مادة غير معتمدة",
+          "title": "قيد الاعتماد",
+          "term": "الفصل الأول",
+          "score": 90,
+          "max_score": 100.0,
+          "pass_score": 50.0,
+          "is_absent": false,
+          "graded_at": "2026-12-16",
+          "academic_year_id": null,
+          "academic_year": "٢٠٢٦ / ٢٠٢٧",
+          "created_at": null,
+          "published": false
+        }
+      ],
+      "attendance": [
+        {
+          "date": "2026-12-21",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-20",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-17",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-16",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-15",
+          "status": "late",
+          "reason": null
+        },
+        {
+          "date": "2026-12-14",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-13",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-10",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-09",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-08",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-07",
+          "status": "present",
+          "reason": null
+        },
+        {
+          "date": "2026-12-06",
+          "status": "present",
+          "reason": null
+        }
+      ],
+      "fees": {
+        "total_due": 1200000.0,
+        "total_discounts": 100000.0,
+        "total_paid": 400000.0,
+        "payments": [
+          {
+            "amount": 250000.0,
+            "payment_method": "cash",
+            "receipt_number": "REF-R-003",
+            "created_at": "2026-10-08",
+            "fee_name": null
+          },
+          {
+            "amount": 150000.0,
+            "payment_method": "cash",
+            "receipt_number": "REF-R-004",
+            "created_at": "2026-12-02",
+            "fee_name": null
+          }
+        ],
+        "items": [
+          {
+            "name": "رسوم دراسية",
+            "description": "القسط الأساسي",
+            "amount": 960000.0,
+            "discount": 100000.0,
+            "paid": 160000.0,
+            "due_date": "2027-01-16",
+            "is_optional": false
+          },
+          {
+            "name": "رسوم أنشطة",
+            "description": null,
+            "amount": 240000.0,
+            "discount": 0.0,
+            "paid": 240000.0,
+            "due_date": "2026-12-12",
+            "is_optional": false
+          }
+        ],
+        "balance": null
+      },
+      "schedule": [
+        {
+          "weekday": 0,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 0,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 0,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 0,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 0,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 0,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 0,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 1,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 1,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 1,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 1,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 1,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 1,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 1,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 2,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 2,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 2,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 2,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 2,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 2,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 2,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 3,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 3,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 3,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 3,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 3,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 3,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 3,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        },
+        {
+          "weekday": 4,
+          "period_order": 1,
+          "label": "الحصة 1",
+          "starts_at": "07:45",
+          "ends_at": "08:30",
+          "is_break": false,
+          "subject": "التربية الإسلامية",
+          "room": "قاعة 1"
+        },
+        {
+          "weekday": 4,
+          "period_order": 2,
+          "label": "الحصة 2",
+          "starts_at": "08:35",
+          "ends_at": "09:20",
+          "is_break": false,
+          "subject": "الاجتماعيات",
+          "room": "قاعة 2"
+        },
+        {
+          "weekday": 4,
+          "period_order": 3,
+          "label": "الحصة 3",
+          "starts_at": "09:25",
+          "ends_at": "10:10",
+          "is_break": false,
+          "subject": "اللغة العربية",
+          "room": "قاعة 3"
+        },
+        {
+          "weekday": 4,
+          "period_order": 4,
+          "label": "الحصة 4",
+          "starts_at": "10:35",
+          "ends_at": "11:20",
+          "is_break": false,
+          "subject": "الرياضيات",
+          "room": "قاعة 4"
+        },
+        {
+          "weekday": 4,
+          "period_order": 5,
+          "label": "الحصة 5",
+          "starts_at": "11:25",
+          "ends_at": "12:10",
+          "is_break": false,
+          "subject": "العلوم",
+          "room": "قاعة 5"
+        },
+        {
+          "weekday": 4,
+          "period_order": 6,
+          "label": "الحصة 6",
+          "starts_at": "12:15",
+          "ends_at": "13:00",
+          "is_break": false,
+          "subject": "اللغة الإنجليزية",
+          "room": "قاعة 6"
+        },
+        {
+          "weekday": 4,
+          "period_order": 3,
+          "label": "الفسحة",
+          "starts_at": "10:10",
+          "ends_at": "10:35",
+          "is_break": true,
+          "subject": "",
+          "room": null
+        }
+      ],
+      "subjects": [
+        {
+          "subject_name": "اللغة العربية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "الرياضيات",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "العلوم",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "اللغة الإنجليزية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "التربية الإسلامية",
+          "teacher_name": null,
+          "weekly_periods": 5
+        },
+        {
+          "subject_name": "الاجتماعيات",
+          "teacher_name": null,
+          "weekly_periods": 5
+        }
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "id": "notice-1",
+      "title": "موعد لقاء أولياء الأمور",
+      "body": "يُرجى مراجعة التقويم للاطلاع على موعد اللقاء مع المعلّمين.",
+      "priority": "high",
+      "published_at": "2026-12-21",
+      "targeted": false,
+      "read_at": null
+    },
+    {
+      "id": "notice-2",
+      "title": "تحديث مواعيد الدراسة",
+      "body": "راجع جدول الحصص قبل بداية الأسبوع.",
+      "priority": "normal",
+      "published_at": "2026-12-16",
+      "targeted": false,
+      "read_at": null
+    },
+    {
+      "id": "notice-child-2",
+      "title": "متابعة موعد لقاء الأسرة",
+      "body": "يمكن مراجعة المعلمة في الموعد المحدد مع الإدارة.",
+      "priority": "high",
+      "published_at": "2026-12-22",
+      "targeted": true,
+      "student_id": "child-2",
+      "read_at": null
+    }
+  ],
+  "events": [
+    {
+      "id": "record-e1",
+      "title": "اجتماع أولياء الأمور",
+      "description": "يرجى متابعة أي تغيير في مواعيد المدرسة.",
+      "event_type": "event",
+      "starts_on": "2026-12-27",
+      "ends_on": null
+    },
+    {
+      "id": "record-e2",
+      "title": "عطلة نهاية الفصل",
+      "description": "يرجى متابعة أي تغيير في مواعيد المدرسة.",
+      "event_type": "exam",
+      "starts_on": "2027-01-05",
+      "ends_on": "2027-01-09"
+    }
+  ],
+  "school": {
+    "name": "مؤسسة العمرابي",
+    "whatsapp_number": null,
+    "facebook_url": null
+  }
+}
