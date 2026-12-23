@@ -23,6 +23,32 @@ const DeviceProfile unavailableDevice = (
 
 class PortalDevice {
   const PortalDevice();
+  Future<({String scope, String refresh})?> savedSession() async {
+    final result = await portalDeviceChannel.invokeMapMethod<String, String>(
+      'loadSession',
+    );
+    if (result == null) return null;
+    final scope = result['scope'], refresh = result['refresh'];
+    if (scope == null || refresh == null) throw const DeviceSettingIssue();
+    return (scope: scope, refresh: refresh);
+  }
+
+  Future<void> saveSession(String scope, String refresh) async {
+    if (await portalDeviceChannel.invokeMethod<bool>('saveSession', {
+          'scope': scope,
+          'refresh': refresh,
+        }) !=
+        true) {
+      throw const DeviceSettingIssue();
+    }
+  }
+
+  Future<void> clearSession() async {
+    if (await portalDeviceChannel.invokeMethod<bool>('clearSession') != true) {
+      throw const DeviceSettingIssue();
+    }
+  }
+
   Future<ThemeMode?> theme() async {
     try {
       final saved = await portalDeviceChannel.invokeMethod<String>('getTheme');

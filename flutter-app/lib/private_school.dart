@@ -159,6 +159,16 @@ class PrivateSchool implements SchoolGateway {
   }
 
   @override
+  bool get sendsReports => false;
+
+  @override
+  Future<void> submitReport(
+    SchoolSession session,
+    String category,
+    String body,
+  ) async => throw const SchoolFailure(SchoolIssue.reportUnavailable);
+
+  @override
   Future<void> signOut(SchoolSession session) async {
     _active.remove(session);
   }

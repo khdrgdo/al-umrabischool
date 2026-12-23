@@ -1,7 +1,7 @@
 name: parent_flutter
 description: Al-Umrabi School parent portal.
 publish_to: none
-version: 1.4.0+18
+version: 1.4.1+20
 environment:
   sdk: ^3.7.2
 dependencies:
@@ -11,6 +11,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: any
+  font_awesome_flutter: 10.8.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
