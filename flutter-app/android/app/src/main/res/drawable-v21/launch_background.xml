@@ -1,0 +1,5 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/black" />
+    <item><shape><solid android:color="#110C12"/></shape></item>
+    <item android:drawable="@drawable/launch_lockup" android:width="288dp" android:height="288dp" android:gravity="center" />
+</layer-list>

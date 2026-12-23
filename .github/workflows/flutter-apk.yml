@@ -1,0 +1,90 @@
+name: Flutter parent app APK (test build)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/flutter-integration]
+    paths: ["flutter-import.zip", "flutter-app/**", ".github/workflows/flutter-apk.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flutter-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # One-time import: the branch was started with a single zip (web upload limits). Unpack it into the
+      # repo tree, commit the real files to this branch with the repo token, and delete the zip.
+      - name: Unpack flutter-import.zip into the branch
+        if: hashFiles('flutter-import.zip') != ''
+        run: |
+          unzip -oq flutter-import.zip
+          rm flutter-import.zip
+          if [ -f flutter-delete.txt ]; then
+            while IFS= read -r f; do case "$f" in flutter-app/*|supabase/migrations/20261223000016_*|drizzle/migrations/0016_parent_app_*) git rm -f -q -- "$f" || true;; esac; done < flutter-delete.txt
+            rm -f flutter-delete.txt
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Flutter parent app, migration 0016 and school-contact endpoint"
+          git push origin HEAD:${{ github.ref_name }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.29.3"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: flutter-app
+      - run: flutter analyze
+        working-directory: flutter-app
+        continue-on-error: true
+      - run: flutter test
+        working-directory: flutter-app
+      # Throwaway test key, created per run. Never stored in the repo or in secrets.
+      - name: Create throwaway test keystore
+        run: |
+          umask 077
+          openssl rand -hex 24 > "$RUNNER_TEMP/storepass.txt"
+          keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/test.p12" \
+            -alias alumrabi-preview -keyalg RSA -keysize 2048 -validity 3650 \
+            -storepass "$(cat "$RUNNER_TEMP/storepass.txt")" -dname "CN=Alumrabi test build"
+      - name: Build connected test APK (live backend, requires school-side approval before use)
+        working-directory: flutter-app
+        run: flutter build apk --release --split-per-abi --target-platform android-arm64 --dart-define=ALUMRABI_LIVE_GUARDIAN_APPROVED=true
+        env:
+          ALUMRABI_PREVIEW_KEYSTORE: ${{ runner.temp }}/test.p12
+          ALUMRABI_PREVIEW_STOREPASS_FILE: ${{ runner.temp }}/storepass.txt
+      - working-directory: flutter-app
+        run: cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "$RUNNER_TEMP/alumrabi-connected-test.apk"
+      - name: Build offline demo APK (fictional data, no live school connection)
+        working-directory: flutter-app
+        run: flutter build apk --release --split-per-abi --target-platform android-arm64
+        env:
+          ALUMRABI_PREVIEW_KEYSTORE: ${{ runner.temp }}/test.p12
+          ALUMRABI_PREVIEW_STOREPASS_FILE: ${{ runner.temp }}/storepass.txt
+      - working-directory: flutter-app
+        run: cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "$RUNNER_TEMP/alumrabi-demo.apk"
+      - name: Verify manifest permissions and signer
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          for f in connected-test demo; do
+            echo "== $f"; "$BT/aapt" dump badging "$RUNNER_TEMP/alumrabi-$f.apk" | grep -E "^package|uses-permission"
+            "$BT/apksigner" verify --print-certs "$RUNNER_TEMP/alumrabi-$f.apk" | head -3
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alumrabi-test-apks
+          path: |
+            ${{ runner.temp }}/alumrabi-connected-test.apk
+            ${{ runner.temp }}/alumrabi-demo.apk
+          retention-days: 7
