@@ -1239,16 +1239,16 @@ function GuardiansPage() {
                 </div>
 
                 {/* Status & Credentials */}
-                {selectedGuardianForApp.status === "active" || appCredentials?.status === "active" ? (
+                {selectedGuardianForApp.status === "active" || appCredentials?.status === "active" || !!appCredentials?.temp_code ? (
                   <div className="space-y-3">
                   <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold flex items-center gap-1.5 text-xs text-emerald-800">
                         <Check className="h-4 w-4 text-emerald-600" />
-                        حساب التطبيق مفعّل ونشط
+                        {selectedGuardianForApp.status === "active" || appCredentials?.status === "active" ? "حساب التطبيق مفعّل ونشط" : "صدر رمز التفعيل، بانتظار اختيار ولي الأمر لكلمة المرور"}
                       </span>
                       <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono">
-                        جاهز للدخول
+                        {selectedGuardianForApp.status === "active" || appCredentials?.status === "active" ? "جاهز للدخول" : "بانتظار التفعيل"}
                       </span>
                     </div>
 
