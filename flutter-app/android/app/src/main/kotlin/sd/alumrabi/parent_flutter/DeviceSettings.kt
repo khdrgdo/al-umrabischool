@@ -17,6 +17,8 @@ import java.security.KeyStore
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.concurrent.Executors
+import javax.crypto.Cipher
+import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.KeyGenerator
 import javax.crypto.Mac
 import javax.crypto.SecretKey
@@ -60,6 +62,38 @@ class DeviceSettings(private val activity: Activity) {
         "biometricAvailable" to bioAvailable(), "badge" to prefs.getBoolean("$scope/badge", true),
         "read" to (prefs.getStringSet("$scope/read", emptySet()) ?: emptySet()).toList()
     )
+
+    // Only a scope and refresh token are stored. No password, child records or access token.
+    private val sessionKey = "school_session_v1"
+    private fun sessionCipher() = Cipher.getInstance("AES/GCM/NoPadding")
+    private fun sessionSecret() = DeviceKeys.key(
+        "alumrabi-session-v1", KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
+        KeyProperties.KEY_ALGORITHM_AES, aes = true
+    )
+    private fun sessionWork(call: MethodCall): Any? = when (call.method) {
+        "saveSession" -> {
+            val scope = requireNotNull(call.argument<String>("scope"))
+            val refresh = requireNotNull(call.argument<String>("refresh"))
+            require(safeId(scope) && refresh.length in 1..8192 && !refresh.contains('\n'))
+            val cipher = sessionCipher().apply { init(Cipher.ENCRYPT_MODE, sessionSecret()) }
+            val raw = "$scope\n$refresh".toByteArray(Charsets.UTF_8)
+            val sealed = try { cipher.doFinal(raw) } finally { raw.fill(0) }
+            prefs.edit().putString(sessionKey, "${b64(cipher.iv)}:${b64(sealed)}").commit()
+        }
+        "loadSession" -> prefs.getString(sessionKey, null)?.let { entry ->
+            val (iv, sealed) = entry.split(':', limit = 2)
+            val cipher = sessionCipher().apply {
+                init(Cipher.DECRYPT_MODE, sessionSecret(), GCMParameterSpec(128, fromB64(iv)))
+            }
+            val raw = cipher.doFinal(fromB64(sealed))
+            val (scope, refresh) = try { raw.toString(Charsets.UTF_8).split('\n', limit = 2) }
+                finally { raw.fill(0) }
+            require(safeId(scope) && refresh.length in 1..8192)
+            mapOf("scope" to scope, "refresh" to refresh)
+        }
+        "clearSession" -> prefs.edit().remove(sessionKey).commit()
+        else -> error("unknown session method")
+    }
 
     private fun pinVerifier(scope: String, pin: String, salt: ByteArray): ByteArray {
         val secret = pin.toCharArray()
@@ -136,6 +170,17 @@ class DeviceSettings(private val activity: Activity) {
 
     fun attach(channel: MethodChannel) {
         channel.setMethodCallHandler { call, result ->
+            if (call.method in setOf("loadSession", "saveSession", "clearSession")) {
+                io.execute {
+                    try {
+                        val value = sessionWork(call)
+                        activity.runOnUiThread { result.success(value) }
+                    } catch (_: Exception) {
+                        activity.runOnUiThread { result.error("session_storage", "Secure session storage unavailable", null) }
+                    }
+                }
+                return@setMethodCallHandler
+            }
             if (call.method == "getTheme") {
                 result.success(prefs.getString("theme", null)); return@setMethodCallHandler
             }

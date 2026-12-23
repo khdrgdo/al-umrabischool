@@ -21,6 +21,11 @@ enum SchoolIssue {
   blocked('الحساب موقوف أو غير مفعل. راجع إدارة المدرسة.'),
   expired('انتهت الجلسة. سجّل الدخول من جديد.'),
   activation('تعذّر التفعيل. تحقّق من الرمز أو اطلب رمزًا جديدًا من المدرسة.'),
+  reportInvalid('اكتب وصفًا من ٥ إلى ٥٠٠ حرف.'),
+  reportLimited('بلغت الحد اليومي للبلاغات. حاول غدًا.'),
+  reportUnavailable(
+    'تعذّر تأكيد وصول البلاغ. راجع المدرسة قبل إرسال نسخة أخرى.',
+  ),
   limited('محاولات كثيرة. جرّب مرة أخرى لاحقًا.'),
   unexpected('تعذّر قراءة البيانات من المدرسة. حاول مرة أخرى لاحقًا.');
 
@@ -46,6 +51,12 @@ abstract interface class SchoolGateway {
   Future<void> activate(String account, String code, String password);
   Future<void> markRead(SchoolSession session, List<String> ids);
   Future<void> signOut(SchoolSession session);
+  bool get sendsReports;
+  Future<void> submitReport(
+    SchoolSession session,
+    String category,
+    String body,
+  );
 }
 
 typedef SchoolRequest =
@@ -182,6 +193,58 @@ class ConnectedSchool implements SchoolGateway {
     if (r.status == 401) throw const SchoolFailure(SchoolIssue.expired);
     if (r.status == 403) throw const SchoolFailure(SchoolIssue.blocked);
     _success(r.status);
+  }
+
+  @override
+  bool get sendsReports => live;
+
+  @override
+  Future<void> submitReport(
+    SchoolSession session,
+    String category,
+    String body,
+  ) async {
+    _requireLive();
+    final text = body.trim();
+    if (!{'bug', 'question', 'suggestion'}.contains(category) ||
+        text.runes.length < 5 ||
+        text.runes.length > 500) {
+      throw const SchoolFailure(SchoolIssue.reportInvalid);
+    }
+    ({int status, Record body}) r;
+    try {
+      r = await _api(
+        '/rest/v1/rpc/parent_submit_report',
+        session: session,
+        payload: {
+          'p_category': category,
+          'p_body': text,
+          'p_student_id': null,
+          'p_app_version': const String.fromEnvironment(
+            'ALUMRABI_APP_VERSION',
+            defaultValue: '1.4.1',
+          ),
+          'p_device': null,
+        },
+      );
+    } on SchoolFailure {
+      throw const SchoolFailure(SchoolIssue.reportUnavailable);
+    }
+    if (r.status == 401) throw const SchoolFailure(SchoolIssue.expired);
+    if (r.status == 403 || r.body['error'] == 'NOT_ALLOWED') {
+      throw const SchoolFailure(SchoolIssue.blocked);
+    }
+    if (r.status == 429 || r.body['error'] == 'RATE_LIMITED') {
+      throw const SchoolFailure(SchoolIssue.reportLimited);
+    }
+    if (r.body['error'] == 'INVALID') {
+      throw const SchoolFailure(SchoolIssue.reportInvalid);
+    }
+    if (r.status != 200 ||
+        r.body['ok'] != true ||
+        value(r.body, 'id').isEmpty) {
+      throw const SchoolFailure(SchoolIssue.reportUnavailable);
+    }
   }
 
   @override
