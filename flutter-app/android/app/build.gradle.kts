@@ -38,7 +38,15 @@ android {
         }
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("production")
     }
-    buildTypes.getByName("debug").applicationIdSuffix = ".internal"
+    // A separate Android sandbox preserves the installed preview and its data.
+    buildTypes.getByName("release").apply {
+        applicationIdSuffix = ".feedbacktest"
+        manifestPlaceholders["alumrabiAppLabel"] = "العمرابي (اختبار مستقل)"
+    }
+    buildTypes.getByName("debug").apply {
+        applicationIdSuffix = ".internal"
+        manifestPlaceholders["alumrabiAppLabel"] = "العمرابي (اختبار داخلي)"
+    }
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
