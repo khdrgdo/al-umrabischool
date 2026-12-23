@@ -49,7 +49,7 @@ export interface TestDb {
   applyMigration(file: string): Promise<void>;
   /** يشغّل SQL بصلاحية superuser (تجهيز بيانات) */
   sql(text: string, params?: unknown[]): Promise<any[]>;
-  /** يشغّل seed الاختبار المحمي بعد ضبط حارس البيئة */
+  /** يضيف العائلات الاصطناعية إلى قاعدة الاختبار المؤقتة فقط */
   seed(): Promise<void>;
   close(): Promise<void>;
 }
@@ -117,9 +117,9 @@ export async function createDb(opts: { upTo?: string; dir?: string } = {}): Prom
       return (await client.query(text, params as any[])).rows;
     },
     async seed() {
-      await client.query("SELECT set_config('app.seed_environment','test',false)");
-      await client.query("SELECT set_config('app.seed_confirm','I-CONFIRM-THIS-IS-A-DISPOSABLE-TEST-DATABASE',false)");
-      await client.query(fs.readFileSync(path.join(process.cwd(), "supabase", "test-seed", "seed_test_data.sql"), "utf-8"));
+      // Do not re-enable, copy or call the obsolete global seed. These fixtures support both the
+      // historical migration exercises and the current parent-auth suites, without account secrets.
+      await client.query(fs.readFileSync(path.join(process.cwd(), "src", "test", "db", "parent_households.sql"), "utf-8"));
     },
     async close() {
       await client.end();
